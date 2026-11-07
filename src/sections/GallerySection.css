@@ -1,0 +1,341 @@
+.gallery {
+  position: relative;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  overflow: hidden;
+  background: var(--navy);
+}
+
+.gallery__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, #1f3050 0%, transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, #131d30 100%);
+}
+
+.gallery .pattern-geo {
+  opacity: 0.05;
+}
+
+.gallery__corner {
+  position: absolute;
+  width: clamp(64px, 12vw, 110px);
+  height: clamp(64px, 12vw, 110px);
+  color: var(--gold);
+  opacity: 0.65;
+  z-index: 2;
+}
+
+.gallery__corner--tl {
+  top: clamp(18px, 4vw, 50px);
+  left: clamp(18px, 4vw, 50px);
+}
+
+.gallery__corner--br {
+  bottom: clamp(18px, 4vw, 50px);
+  right: clamp(18px, 4vw, 50px);
+  transform: scale(-1);
+}
+
+.gallery__inner {
+  position: relative;
+  z-index: 3;
+}
+
+.gallery__head {
+  text-align: center;
+  margin-bottom: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.gallery .section-title {
+  color: var(--ivory);
+}
+
+.gallery .section-title em {
+  color: var(--gold-soft);
+}
+
+.gallery .eyebrow {
+  color: var(--gold-soft);
+}
+
+.gallery .divider {
+  color: var(--gold-soft);
+}
+
+/* ——— Grid editorial ——— */
+.gallery__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.7rem, 2vw, 1.1rem);
+}
+
+@media (min-width: 640px) {
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: clamp(180px, 26vw, 300px);
+  }
+
+  .gallery__cell--wide {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+@media (min-width: 960px) {
+  .gallery__grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: clamp(160px, 17vw, 240px);
+  }
+
+  /* wide: 4 kolom, sisanya 2 kolom */
+  .gallery__cell--wide {
+    grid-column: span 4;
+    grid-row: span 2;
+  }
+
+  .gallery__cell:not(.gallery__cell--wide) {
+    grid-column: span 2;
+  }
+
+  /* Foto penutup: dipusatkan agar komposisi seimbang */
+  .gallery__cell:nth-child(4) {
+    grid-column: 3 / span 2;
+  }
+}
+
+/* Tablet: foto wide 2 baris agar crop tidak ekstrem */
+@media (min-width: 640px) and (max-width: 959px) {
+  .gallery__cell--wide {
+    grid-row: span 2;
+  }
+
+  .gallery__cell--wide img {
+    object-position: center 35%;
+  }
+
+  .gallery__cell:nth-child(4) {
+    grid-column: 1 / -1;
+    max-width: 58%;
+    justify-self: center;
+  }
+}
+
+.gallery__cell {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  min-height: clamp(200px, 55vw, 320px);
+  background: #0e1626;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .gallery__cell {
+    min-height: 0;
+    height: 100%;
+  }
+}
+
+.gallery__cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.1s var(--ease-elegant);
+}
+
+.gallery__cell--wide img {
+  object-position: center 28%;
+}
+
+.gallery__cell:hover img {
+  transform: scale(1.06);
+}
+
+.gallery__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(23, 36, 58, 0) 45%, rgba(23, 36, 58, 0.5) 100%);
+  opacity: 0.85;
+  transition: opacity 0.5s var(--ease-elegant);
+}
+
+.gallery__cell:hover .gallery__veil {
+  opacity: 0.55;
+}
+
+/* Bingkai emas tipis */
+.gallery__cell::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(220, 199, 157, 0.45);
+  pointer-events: none;
+  transition: border-color 0.4s;
+}
+
+.gallery__cell:hover::after {
+  border-color: rgba(220, 199, 157, 0.9);
+}
+
+.gallery__zoom {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: var(--navy);
+  background: rgba(248, 245, 239, 0.92);
+  border: 1px solid var(--gold-soft);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.45s var(--ease-elegant),
+    transform 0.45s var(--ease-elegant);
+}
+
+.gallery__cell:hover .gallery__zoom,
+.gallery__cell:focus-visible .gallery__zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* ——— Lightbox ——— */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(0.4rem, 2vw, 1.5rem);
+  padding: clamp(0.8rem, 3vw, 2rem);
+  background: rgba(10, 15, 26, 0.94);
+  backdrop-filter: blur(6px);
+  animation: lightbox-in 0.35s var(--ease-elegant);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox__figure {
+  margin: 0;
+  max-width: min(92vw, 1100px);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  justify-self: center;
+}
+
+.lightbox__figure img {
+  max-width: 100%;
+  max-height: 74vh;
+  object-fit: contain;
+  border: 1px solid rgba(198, 166, 107, 0.55);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox__caption {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lightbox__count {
+  color: rgba(248, 245, 239, 0.55);
+  letter-spacing: 0.3em;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--ivory);
+  background: transparent;
+  border: 1px solid rgba(198, 166, 107, 0.55);
+  cursor: pointer;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: rgba(198, 166, 107, 0.25);
+  color: var(--gold-soft);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: clamp(0.8rem, 3vw, 1.8rem);
+  right: clamp(0.8rem, 3vw, 1.8rem);
+}
+
+.lightbox__nav--prev {
+  justify-self: start;
+}
+
+.lightbox__nav--next {
+  justify-self: end;
+}
+
+@media (max-width: 560px) {
+  .lightbox {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    align-content: center;
+  }
+
+  .lightbox__figure {
+    grid-row: 1;
+  }
+
+  .lightbox__nav {
+    position: fixed;
+    bottom: 1.2rem;
+    z-index: 2;
+  }
+
+  .lightbox__nav--prev {
+    left: 1.2rem;
+  }
+
+  .lightbox__nav--next {
+    right: 1.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__cell img,
+  .gallery__veil,
+  .gallery__zoom {
+    transition: none;
+  }
+
+  .lightbox {
+    animation: none;
+  }
+}

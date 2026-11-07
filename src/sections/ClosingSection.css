@@ -1,0 +1,174 @@
+.closing {
+  position: relative;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  overflow: hidden;
+  background: var(--navy);
+  text-align: center;
+}
+
+.closing__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 70% at 50% 100%, #1f3050 0%, transparent 65%),
+    linear-gradient(180deg, #131d30 0%, var(--navy) 40%, #10192a 100%);
+}
+
+.closing .pattern-geo {
+  opacity: 0.05;
+}
+
+/* Siluet lengkung Islam di belakang konten */
+.closing__arch {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(78vw, 560px);
+  height: 88%;
+  border: 1px solid rgba(198, 166, 107, 0.28);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 78% 78% 0 0;
+  pointer-events: none;
+}
+
+.closing__arch::before {
+  content: '';
+  position: absolute;
+  inset: 12px 12px 0;
+  border: 1px solid rgba(198, 166, 107, 0.16);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 78% 78% 0 0;
+}
+
+.closing__corner {
+  position: absolute;
+  width: clamp(64px, 12vw, 110px);
+  height: clamp(64px, 12vw, 110px);
+  color: var(--gold);
+  opacity: 0.65;
+  z-index: 2;
+}
+
+.closing__corner--tl {
+  top: clamp(18px, 4vw, 50px);
+  left: clamp(18px, 4vw, 50px);
+}
+
+.closing__corner--br {
+  bottom: clamp(18px, 4vw, 50px);
+  right: clamp(18px, 4vw, 50px);
+  transform: scale(-1);
+}
+
+.closing__inner {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ornamen pembuka */
+.closing__orn {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: clamp(1.8rem, 5vw, 2.8rem);
+}
+
+.closing__line {
+  width: clamp(52px, 14vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.closing__line:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.closing__diamond {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 4px rgba(198, 166, 107, 0.22);
+}
+
+/* Salam penutup */
+.closing__salam-ar {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.5rem, 5vw, 2.3rem);
+  color: var(--gold-soft);
+  line-height: 1.9;
+}
+
+.closing__salam {
+  margin: 0.8rem 0 0;
+  font-size: clamp(0.66rem, 2.2vw, 0.76rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 239, 0.6);
+}
+
+/* Judul */
+.closing__title {
+  margin: clamp(2.2rem, 6vw, 3.4rem) 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 7vw, 3.6rem);
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.closing__title em {
+  font-style: italic;
+  color: var(--gold-soft);
+  font-weight: 400;
+}
+
+.closing__text {
+  margin: clamp(1.2rem, 3.5vw, 1.8rem) 0 0;
+  font-size: clamp(0.95rem, 3vw, 1.08rem);
+  line-height: 1.85;
+  color: rgba(248, 245, 239, 0.78);
+  max-width: 34em;
+}
+
+/* Tanda tangan */
+.closing__sign {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: clamp(2.4rem, 6vw, 3.6rem);
+  padding-top: clamp(1.6rem, 4vw, 2.2rem);
+  border-top: 1px solid rgba(198, 166, 107, 0.35);
+  width: min(100%, 420px);
+}
+
+.closing__sign-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.closing__sign-family {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 4.5vw, 1.6rem);
+  font-weight: 600;
+  color: var(--ivory);
+  line-height: 1.4;
+}
+
+.closing__sign-event {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(248, 245, 239, 0.45);
+}

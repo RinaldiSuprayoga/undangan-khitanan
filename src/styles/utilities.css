@@ -1,0 +1,177 @@
+/* ——— Section shell ——— */
+.section {
+  position: relative;
+  padding: var(--section-pad-y) var(--section-pad-x);
+  overflow: hidden;
+}
+
+.section__inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+/* ——— Reveal on scroll ——— */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s var(--ease-elegant),
+    transform 0.9s var(--ease-elegant);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ——— Label (kecil, tracking lebar) ——— */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: '';
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.eyebrow--start::before {
+  display: none;
+}
+
+/* ——— Heading ——— */
+.section-title {
+  font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--gold-deep);
+  font-weight: 400;
+}
+
+/* ——— Divider ornament ——— */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 1.6rem 0;
+  color: var(--gold);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  height: 1px;
+  width: clamp(48px, 12vw, 96px);
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.divider::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.divider__diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* ——— Gold button ——— */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.4rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  background: linear-gradient(160deg, var(--gold) 0%, var(--gold-deep) 100%);
+  border: 1px solid var(--gold-soft);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.4s var(--ease-elegant),
+    box-shadow 0.4s var(--ease-elegant),
+    filter 0.4s;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 22px 44px -20px rgba(166, 133, 74, 0.55);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* ——— Navy button (outline) ——— */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: transparent;
+  border: 1px solid var(--navy);
+  transition:
+    background 0.4s var(--ease-elegant),
+    color 0.4s var(--ease-elegant);
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: var(--ivory);
+}
+
+/* ——— Paper texture (subtle) ——— */
+.texture-paper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(rgba(81, 70, 56, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(81, 70, 56, 0.035) 1px, transparent 1px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 17px;
+  z-index: 1;
+}
+
+/* ——— Geometric pattern layer ——— */
+.pattern-geo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C6A66B' stroke-width='1'%3E%3Cpath d='M36 4l8 12 14 4-8 12 2 14-16-6-16 6 2-14-8-12 14-4z'/%3E%3Ccircle cx='36' cy='36' r='30'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+  z-index: 1;
+}

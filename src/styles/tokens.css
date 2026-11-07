@@ -1,0 +1,31 @@
+:root {
+  /* Colors */
+  --ivory: #f8f5ef;
+  --cream: #efe7d8;
+  --gold: #c6a66b;
+  --gold-soft: #dcc79d;
+  --navy: #17243a;
+  --brown: #514638;
+  --gray: #827b70;
+  --gold-deep: #a9884d;
+
+  /* Typography */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lato', 'Helvetica Neue', sans-serif;
+  --font-arabic: 'Amiri', 'Times New Roman', serif;
+
+  /* Spacing */
+  --section-pad-y: clamp(4.5rem, 10vw, 8rem);
+  --section-pad-x: clamp(1.25rem, 5vw, 4rem);
+  --content-max: 1120px;
+
+  /* Effects */
+  --shadow-soft: 0 18px 50px -24px rgba(23, 36, 58, 0.35);
+  --shadow-frame: 0 24px 60px -30px rgba(81, 70, 56, 0.45);
+  --ease-elegant: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Z */
+  --z-cover: 100;
+  --z-music: 90;
+  --z-lightbox: 120;
+}

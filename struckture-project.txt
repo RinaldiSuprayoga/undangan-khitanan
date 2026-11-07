@@ -1,0 +1,31 @@
+undangan-khitanan/
+│
+├── public/
+│   ├── images/
+│   │   ├── anak-1.jpg
+│   │   ├── anak-2.jpg
+│   │   ├── anak-3-placeholder.jpg
+│   │   ├── gallery/
+│   │   └── ornaments/
+│   │
+│   ├── music/
+│   │   └── background-music.mp3
+│   │
+│   └── favicon.svg
+│
+├── docs/
+│   ├── event-information.md
+│   └── design-guidelines.md
+│
+├── src/
+│   ├── components/
+│   ├── sections/
+│   ├── assets/
+│   ├── styles/
+│   ├── data/
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── AGENTS.md
+├── package.json
+└── index.html
