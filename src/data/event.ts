@@ -87,7 +87,7 @@ export const event: EventInfo = {
   mapsEmbed: 'https://www.google.com/maps?q=-6.9544249,107.3897629&z=17&output=embed',
   family: 'Dani Koswara & Iis Nurismawati',
   coverTo: 'Kpd. Bapak/Ibu/Saudara/i',
-  coverTarget: 'Warga RT 01',
+  coverTarget: 'Warga RT 03',
   coverNote:
     'Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara tasyakuran khitan putra kami.',
 };
