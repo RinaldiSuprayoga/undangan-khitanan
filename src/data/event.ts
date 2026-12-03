@@ -1,5 +1,5 @@
-/**
- * SUMBER INFORMASI UNDANGAN — satu-satunya tempat data acara.
+﻿/**
+ * SUMBER INFORMASI UNDANGAN â€” satu-satunya tempat data acara.
  * Disinkronkan dari docs/event-information.md. Jangan mengarang data.
  */
 
@@ -23,7 +23,7 @@ export interface EventInfo {
   subtitle: string;
   day: string;
   date: string;
-  /** ISO datetime untuk countdown, contoh: "2026-12-20T09:00" — kosongkan bila belum ada */
+  /** ISO datetime untuk countdown, contoh: "2026-12-20T09:00" â€” kosongkan bila belum ada */
   dateISO: string;
   startTime: string;
   endTime: string;
@@ -42,7 +42,7 @@ export const children: Child[] = [
     fullName: 'Muhammad Rayhaan Alfarezy',
     fatherName: 'Dani Koswara',
     motherName: 'Iis Nurismawati',
-    photo: './images/anak-3.jpeg',
+    photo: './images/studio/anak-3.jpeg',
     objectPosition: 'center 22%',
   },
   {
@@ -52,10 +52,10 @@ export const children: Child[] = [
     fullName: 'Muhammad Zaidan Syabani',
     fatherName: 'Dani Koswara',
     motherName: 'Iis Nurismawati',
-    photo: './images/anak-anak-2.jpeg',
+    photo: './images/studio/anak-anak-2.jpeg',
     objectPosition: '77% 33%',
     zoom: { scale: 3, origin: '77% 33%' },
-    photoNote: 'Foto bersama — zoom ke anak baju hijau (kanan), tidak ada foto solo',
+    photoNote: 'Foto bersama â€” zoom ke anak baju hijau (kanan), tidak ada foto solo',
   },
   {
     id: 'anak-3',
@@ -64,7 +64,7 @@ export const children: Child[] = [
     fullName: 'Muhammad Arshaka Atharrazqa',
     fatherName: 'Dani Koswara',
     motherName: 'Iis Nurismawati',
-    photo: './images/anak-2.jpeg',
+    photo: './images/studio/anak-2.jpeg',
     objectPosition: 'center 20%',
   },
 ];
@@ -74,9 +74,9 @@ export const event: EventInfo = {
   subtitle: 'Undangan Khitanan',
   day: 'Minggu',
   date: '13 Desember 2026',
-  dateISO: '2026-12-13T11:00',
-  startTime: '11.00',
-  endTime: 'sampai selesai',
+  dateISO: '2026-12-13T08:00',
+  startTime: '08.00',
+  endTime: '11.00',
   address: 'Kp. Sirnagalih RT 03 RW 01 (Samping Kantor Desa Citalem)',
   mapsUrl: 'https://maps.app.goo.gl/xrGbGdzaUsLb4eka8',
   mapsEmbed: 'https://www.google.com/maps?q=-6.9544249,107.3897629&z=17&output=embed',
@@ -85,10 +85,10 @@ export const event: EventInfo = {
 
 /** Galeri: foto yang tersedia (di luar foto profil utama anak ketiga) */
 export const gallery: { src: string; alt: string; wide?: boolean }[] = [
-  { src: './images/anak-anak.jpeg', alt: 'Dua anak berjas hitam', wide: true },
-  { src: './images/anak-anak-2.jpeg', alt: 'Anak-anak dalam balutan tradisional' },
-  { src: './images/anak-1.jpeg', alt: 'Anak ketiga' },
-  { src: './images/anak-2.1.jpeg', alt: 'Anak ketiga' },
+  { src: './images/studio/anak-anak.jpeg', alt: 'Dua anak berjas hitam', wide: true },
+  { src: './images/studio/anak-anak-2.jpeg', alt: 'Anak-anak dalam balutan tradisional' },
+  { src: './images/studio/anak-1.jpeg', alt: 'Anak ketiga' },
+  { src: './images/studio/anak-2.1.jpeg', alt: 'Anak ketiga' },
 ];
 
 /** Ganti dengan file musik Anda: public/music/background-music.mp3 */
@@ -96,6 +96,7 @@ export const MUSIC_SRC = './music/background-music.mp3';
 
 /** Ganti setelah event-information terisi */
 export const RSVP_WHATSAPP = '';
+
 
 
 

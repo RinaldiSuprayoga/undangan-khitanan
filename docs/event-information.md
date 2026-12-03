@@ -25,8 +25,8 @@
 - Nama acara: Walimatul Khitan
 - Hari: Minggu
 - Tanggal: 13 Desember 2026
-- Waktu mulai: 11.00
-- Waktu selesai: sampai selesai
+- Waktu mulai: 08.00
+- Waktu selesai: 11.00
 - Alamat: kp.sirnagalih rt 03 rw 01 ( samping kantor desa citalem )
 - Google Maps: https://maps.app.goo.gl/xrGbGdzaUsLb4eka8
 
