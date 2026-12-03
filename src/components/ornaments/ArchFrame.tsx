@@ -1,15 +1,18 @@
 interface Props {
   className?: string;
   stroke?: string;
+  /** Regangkan lengkung mengikuti wadah (stroke tetap seragam via CSS) */
+  stretch?: boolean;
 }
 
 /** Lengkung Islami (pointed arch) — pembingkai utama komposisi. */
-export default function ArchFrame({ className = '', stroke = 'currentColor' }: Props) {
+export default function ArchFrame({ className = '', stroke = 'currentColor', stretch = false }: Props) {
   return (
     <svg
       className={className}
       viewBox="0 0 300 420"
       fill="none"
+      preserveAspectRatio={stretch ? 'none' : 'xMidYMid meet'}
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
@@ -35,6 +38,7 @@ export default function ArchFrame({ className = '', stroke = 'currentColor' }: P
       />
       {/* Keystone ornament */}
       <path
+        className="arch-keystone"
         d="M150 18l7 12 13 4-8 11 3 13-15-6-15 6 3-13-8-11 13-4z"
         stroke={stroke}
         strokeWidth="1"

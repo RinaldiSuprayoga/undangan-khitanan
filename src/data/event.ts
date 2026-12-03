@@ -92,12 +92,14 @@ export const event: EventInfo = {
     'Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara tasyakuran khitan putra kami.',
 };
 
-/** Galeri: foto yang tersedia (di luar foto profil utama anak ketiga) */
+/** Galeri: foto dari folder public/images/galery */
 export const gallery: { src: string; alt: string; wide?: boolean }[] = [
-  { src: './images/studio/anak-anak.jpeg', alt: 'Dua anak berjas hitam', wide: true },
-  { src: './images/studio/anak-anak-2.jpeg', alt: 'Anak-anak dalam balutan tradisional' },
-  { src: './images/studio/anak-1.jpeg', alt: 'Anak ketiga' },
-  { src: './images/studio/anak-2.1.jpeg', alt: 'Anak ketiga' },
+  { src: './images/galery/galery 1.jpeg', alt: 'Dua anak berbusana tradisional', wide: true },
+  { src: './images/galery/galery 2.jpeg', alt: 'Anak berbusana hitam bermelati' },
+  { src: './images/galery/galery 3.jpeg', alt: 'Anak berbaju beludru marun' },
+  { src: './images/galery/galery 4.jpeg', alt: 'Dua anak berjas hitam' },
+  { src: './images/galery/galery 5.jpeg', alt: 'Anak berjas hitam berpose' },
+  { src: './images/galery/galery 6.jpeg', alt: 'Tiga anak berjas hitam' },
 ];
 
 /** Ganti dengan file musik Anda: public/music/background-music.mp3 */

@@ -65,29 +65,40 @@
 .cover__panel {
   position: relative;
   z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+/* Lengkung meregang mengikuti tinggi konten (bukan rasio tetap) */
+.cover__stage {
+  position: relative;
   display: grid;
   place-items: center;
-  padding: clamp(1.5rem, 5vw, 3rem);
 }
 
 .cover__arch {
   position: absolute;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
-  width: min(88vw, 420px);
-  height: auto;
-  aspect-ratio: 300 / 420;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   color: var(--gold);
   opacity: 0.55;
   pointer-events: none;
 }
 
+.cover__arch path {
+  vector-effect: non-scaling-stroke;
+}
+
 .cover__content {
   position: relative;
   text-align: center;
-  max-width: 320px;
-  padding: clamp(3.4rem, 9vw, 5rem) clamp(1.4rem, 6vw, 3rem)
-    clamp(4.6rem, 12vw, 6.4rem);
+  max-width: min(90vw, 440px);
+  /* 15% = posisi garis inner arch — teks tidak melewati bingkai */
+  padding: clamp(5.5rem, 16vw, 6.5rem) min(13.5vw, 4.125rem)
+    clamp(3.5rem, 9vw, 4.5rem);
 }
 
 .cover__salam {
@@ -120,7 +131,7 @@
 }
 
 .cover__title {
-  font-size: clamp(2.3rem, 9vw, 3.2rem);
+  font-size: clamp(2.1rem, 8vw, 2.75rem);
   font-weight: 500;
   font-style: italic;
   color: var(--navy);
@@ -182,13 +193,13 @@
 
 .cover__invite {
   max-width: 30em;
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.3rem;
   text-align: center;
 }
 
 .cover__to {
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--gray);
 }
@@ -213,17 +224,35 @@
 /* Layar pendek: rapatkan spacing agar tombol tetap terlihat */
 @media (max-height: 700px) {
   .cover__content {
-    padding-top: 2.2rem;
-    padding-bottom: 2.2rem;
+    padding-top: 1.7rem;
+    padding-bottom: 1.7rem;
+  }
+
+  .cover__salam {
+    display: none;
+  }
+
+  .cover__to {
+    font-size: 0.58rem;
+  }
+
+  /* Keystone memakan ruang vertikal — sembunyikan di layar pendek */
+  .cover__arch .arch-keystone {
+    display: none;
   }
 
   .cover__seal {
+    width: 48px;
     height: 48px;
     margin-bottom: 0.7rem;
   }
 
   .cover__divider {
     margin: 0.9rem auto;
+  }
+
+  .cover__note {
+    line-height: 1.55;
   }
 
   .cover__invite {
