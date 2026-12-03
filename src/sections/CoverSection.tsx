@@ -65,7 +65,10 @@ export default function CoverSection({ onOpen, opening }: Props) {
 
             <div className="cover__invite">
               <p className="cover__to">
-                {event.coverTo} <em>{event.coverTarget}</em>
+                {event.coverTo}
+              </p>
+              <p className="cover__to">
+                <em>{event.coverTarget}</em>
               </p>
               <p className="cover__note">{event.coverNote}</p>
             </div>
