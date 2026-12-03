@@ -32,6 +32,11 @@ export interface EventInfo {
   mapsEmbed: string;
   /** Nama keluarga/orang tua untuk tanda tangan penutup */
   family: string;
+  /** Sampul — sapaan tamu (sebelum tombol buka) */
+  coverTo: string;
+  coverTarget: string;
+  /** Sampul — kalimat undangan */
+  coverNote: string;
 }
 
 export const children: Child[] = [
@@ -81,6 +86,10 @@ export const event: EventInfo = {
   mapsUrl: 'https://maps.app.goo.gl/xrGbGdzaUsLb4eka8',
   mapsEmbed: 'https://www.google.com/maps?q=-6.9544249,107.3897629&z=17&output=embed',
   family: 'Dani Koswara & Iis Nurismawati',
+  coverTo: 'Kpd. Bapak/Ibu/Saudara/i',
+  coverTarget: 'Warga RT 01',
+  coverNote:
+    'Tanpa mengurangi rasa hormat, kami mengundang Anda untuk menghadiri acara tasyakuran khitan putra kami.',
 };
 
 /** Galeri: foto yang tersedia (di luar foto profil utama anak ketiga) */

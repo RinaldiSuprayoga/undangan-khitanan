@@ -62,9 +62,12 @@ export default function CoverSection({ onOpen, opening }: Props) {
             ))}
           </div>
 
-          <p className="cover__date">
-            {event.day}, {event.date}
-          </p>
+          <div className="cover__invite">
+            <p className="cover__to">
+              {event.coverTo} <em>{event.coverTarget}</em>
+            </p>
+            <p className="cover__note">{event.coverNote}</p>
+          </div>
 
           <button type="button" className="btn-gold cover__btn" onClick={onOpen} disabled={opening}>
             Buka Undangan

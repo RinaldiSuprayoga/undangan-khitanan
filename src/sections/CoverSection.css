@@ -180,16 +180,55 @@
   transform: none;
 }
 
-.cover__date {
-  font-size: 0.78rem;
-  letter-spacing: 0.2em;
+.cover__invite {
+  max-width: 30em;
+  margin-bottom: 1.6rem;
+  text-align: center;
+}
+
+.cover__to {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gray);
-  margin-bottom: 1.9rem;
+}
+
+.cover__to em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--gold-deep);
+}
+
+.cover__note {
+  margin-top: 0.55rem;
+  font-size: clamp(0.84rem, 2.6vw, 0.92rem);
+  line-height: 1.7;
+  color: var(--brown);
 }
 
 .cover__btn {
   min-width: 220px;
+}
+
+/* Layar pendek: rapatkan spacing agar tombol tetap terlihat */
+@media (max-height: 700px) {
+  .cover__content {
+    padding-top: 2.2rem;
+    padding-bottom: 2.2rem;
+  }
+
+  .cover__seal {
+    height: 48px;
+    margin-bottom: 0.7rem;
+  }
+
+  .cover__divider {
+    margin: 0.9rem auto;
+  }
+
+  .cover__invite {
+    margin-bottom: 1.1rem;
+  }
 }
 
 /* ——— Animasi buka amplop ——— */
