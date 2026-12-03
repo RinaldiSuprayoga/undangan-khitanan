@@ -207,6 +207,7 @@
 .cover__to em {
   font-style: normal;
   font-weight: 700;
+  font-size: 2em;
   color: var(--gold-deep);
 }
 
