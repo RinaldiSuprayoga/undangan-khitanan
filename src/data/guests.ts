@@ -1,59 +1,79 @@
 /**
- * MOCKDATA TAMU — satu-satunya tempat daftar tamu undangan.
- * Isi file ini saja; tidak perlu menyentuh kode komponen.
+ * NAMA TAMU DINAMIS DARI URL — tidak ada daftar nama yang perlu disimpan.
  *
- * ─── FORMAT ───────────────────────────────────────────────
- *   'slug-url': { salutation: 'Sapaan', name: 'Nama Tamu' },
+ * Cara pakai: tempel nama tamu di akhir link undangan.
+ *   https://domain-anda/Udin         → "Udin"
+ *   https://domain-anda/Kipli        → "Kipli"
+ *   https://domain-anda/warga-rt-03  → "Warga RT 03"  (strip dibaca sebagai spasi)
+ *   https://domain-anda/Warga RT 03  → "Warga RT 03"  (spasi boleh juga)
+ *   https://domain-anda/#Udin        → format cadangan (hash), untuk hosting
+ *                                      yang tidak menjalankan fallback 404
  *
- * - slug-url  : jadi bagian link undangan, huruf kecil + strip,
- *               contoh 'warga-rt-03' → https://domain-anda/warga-rt-03
- * - salutation: baris sapaan kecil di atas nama (abu-abu)
- * - name      : nama tamu yang tampil menonjol (emas)
+ * Aturan tampilan:
+ * - Strip (-) dan underscore (_) dibaca sebagai spasi
+ * - Tiap kata dikapitalkan dengan rapi (/udin dan /UDIN → "Udin")
+ * - Kata "rt"/"rw" selalu tampil "RT"/"RW"
+ * - Karakter selain huruf, angka, spasi, . ' & ( ) dibuang — maks 40 karakter
+ * - Hasil kosong/tidak valid → nama default (lihat DEFAULT_GUEST_NAME)
  *
- * Tambah entri baru cukup menyalin satu baris di bawah dan
- * mengubah slug, salutation, serta name. Slug yang tidak ada
- * di daftar ini otomatis memakai defaultGuestSlug.
- * ──────────────────────────────────────────────────────────
+ * Catatan: jangan tambahkan slash di akhir link (…/Udin, bukan …/Udin/).
  */
 
-export interface Guest {
-  salutation: string;
-  name: string;
+const DEFAULT_GUEST_NAME = 'Warga RT 03';
+
+/** Kapitalisasi satu kata: rt/rw → RT/RW, kata huruf murni → Title Case */
+function fixWord(word: string): string {
+  const lower = word.toLowerCase();
+  if (lower === 'rt' || lower === 'rw') return lower.toUpperCase();
+  if (/^\p{L}+$/u.test(word)) {
+    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+  }
+  // Kata campuran (ada angka/tanda): kapitalkan huruf pertama saja
+  return word.replace(/^\p{L}/u, (c) => c.toUpperCase());
 }
 
-/** Slug yang dipakai buka link tanpa nama tamu (base URL saja) */
-export const defaultGuestSlug = 'warga-rt-03';
+/** Normalisasi potongan URL menjadi nama tampilan; null bila kosong/tak valid */
+function sanitizeToName(raw: string): string | null {
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    /* pakai apa adanya bila encoding rusak */
+  }
 
-export const guests: Record<string, Guest> = {
-  'warga-rt-03': { salutation: 'Kpd. Bapak/Ibu/Saudara/i', name: 'Warga RT 03' },
-  'mamah-kelas-5A': { salutation: 'Kpd. Bapak/Ibu/Saudara/i', name: 'Mamah kelas 5A' },
-};
+  const cleaned = decoded
+    .replace(/[+_]+/g, ' ')
+    .replace(/-+/g, ' ')
+    .replace(/[^\p{L}\p{N} .,'&()]/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40)
+    .trim();
+
+  if (!cleaned) return null;
+  return cleaned.split(' ').map(fixWord).join(' ');
+}
 
 /**
- * Ambil data tamu dari URL. Urutan pembacaan:
- * 1. Path   : /warga-rt-03
- * 2. Hash   : /#warga-rt-03  (cadangan untuk hosting tanpa SPA rewrite)
- * 3. Default: defaultGuestSlug
+ * Ambil nama tamu dari URL. Urutan pembacaan:
+ * 1. Path terakhir : /Udin
+ * 2. Hash          : /#Udin (cadangan)
+ * 3. Default       : DEFAULT_GUEST_NAME
  */
-export function resolveGuest(): Guest & { slug: string } {
-  const segments = window.location.pathname
-    .split('/')
-    .map((s) => {
-      try {
-        return decodeURIComponent(s);
-      } catch {
-        return s;
-      }
-    })
-    .filter(Boolean);
+export function resolveGuestName(): string {
+  const segments = window.location.pathname.split('/').filter(Boolean);
+  const last = segments[segments.length - 1];
 
-  const fromPath = [...segments].reverse().find((s) => s in guests);
+  if (last && last.toLowerCase() !== 'index.html') {
+    const name = sanitizeToName(last);
+    if (name) return name;
+  }
 
   const hash = window.location.hash.replace(/^#\/?/, '');
-  const fromHash = hash in guests ? hash : undefined;
+  if (hash) {
+    const name = sanitizeToName(hash);
+    if (name) return name;
+  }
 
-  const slug = fromPath ?? fromHash ?? defaultGuestSlug;
-  const guest = guests[slug] ?? guests[defaultGuestSlug];
-
-  return { slug, ...guest };
+  return DEFAULT_GUEST_NAME;
 }
