@@ -26,7 +26,7 @@ export const defaultGuestSlug = 'warga-rt-03';
 
 export const guests: Record<string, Guest> = {
   'warga-rt-03': { salutation: 'Kpd. Bapak/Ibu/Saudara/i', name: 'Warga RT 03' },
-  'mamah-kelas-5A': { salutation: 'Kpd. Bapak/Ibu/Saudara/i', name: 'mamah kelas 5A' },
+  'mamah-kelas-5A': { salutation: 'Kpd. Bapak/Ibu/Saudara/i', name: 'Mamah kelas 5A' },
 };
 
 /**
