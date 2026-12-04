@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import ArchFrame from '../components/ornaments/ArchFrame';
 import CornerOrnament from '../components/ornaments/CornerOrnament';
 import { children, event } from '../data/event';
+import { resolveGuest } from '../data/guests';
 import './CoverSection.css';
 
 interface Props {
@@ -11,6 +12,7 @@ interface Props {
 
 export default function CoverSection({ onOpen, opening }: Props) {
   const [showNames, setShowNames] = useState(false);
+  const guest = resolveGuest();
 
   useEffect(() => {
     const t = window.setTimeout(() => setShowNames(true), 450);
@@ -64,11 +66,9 @@ export default function CoverSection({ onOpen, opening }: Props) {
             </div>
 
             <div className="cover__invite">
+              <p className="cover__to">{guest.salutation}</p>
               <p className="cover__to">
-                {event.coverTo}
-              </p>
-              <p className="cover__to">
-                <em>{event.coverTarget}</em>
+                <em>{guest.name}</em>
               </p>
               <p className="cover__note">{event.coverNote}</p>
             </div>
